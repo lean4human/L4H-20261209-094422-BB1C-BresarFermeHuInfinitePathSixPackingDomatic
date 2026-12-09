@@ -24,6 +24,30 @@
           "value": "精确最小值给出双向无限路划分成六个广播支配集所需的最少颜色数。要得到匹配的下界，必须涵盖所有填充着色和六类划分，包括非周期情形。"
         }
       },
+      "review": {
+        "boundary_cases": "A palette bound of zero is infeasible. Equality is excluded for packing distance and allowed for broadcast distance. All negative vertices, zero and positive vertices participate in the same tests.",
+        "correspondence": {
+          "conclusion": "The target gives an attained feasible bound of five and states that every feasible bound is at least five.",
+          "correspondence": "Identify u_j with j. A source coloring gives f, and the unique part of each vertex gives c. Conversely the six fibers of a Lean witness reconstruct a partition, and the clause at x = 0 ensures every fiber is nonempty. Both maps preserve the palette, strict packing inequality and inclusive coverage. Attainment and the universal lower bound express the source definition of a minimum at five.",
+          "definitions": "The integer line has distance |u−v|. Positive colors are bounded by t. A class label map gives six fibers, each covering the whole line with the broadcaster's color as its radius.",
+          "hypotheses": "Use the packing sequence S = (1, 2, …), the two-way infinite path and six classes. Both the coloring and the single partition may be arbitrary.",
+          "reviewer": "site-review-Rd72Ykh8QDCz8B9oHEPlL8zJgfhhi7oW2kMoZxH5gXI",
+          "scope": "This is the exact-value question at k = 6 in §3.2. The same paragraph asks for exact values at k ≥ 7, and §5 Problem 3 concerns a general upper bound.",
+          "source_statement": "The reader question immediately after Theorem 3.6 in §3.2, p. 14 of arXiv:2610.03477v1, asks which of four and five equals χρ,6(P∞). Definition 1.1 is on p. 3."
+        },
+        "dependencies": "The source uses the definitions on pp. 2–3 and Theorem 3.6 on pp. 13–14. The target uses Mathlib for integer distance and the underlying number types. Its definition requires only one global coloring and one class map.",
+        "domains": "Vertices and distance operands are integers, color values and palette bounds are naturals, and the six labels form Fin 6.",
+        "evidence": {
+          "audit_sha256": "85a80c3fc14fa84e836f3716108f217bcc28d1b20a5da0021d6f5f906e87420e",
+          "owner_pull_request": 1,
+          "proposal_sha256": "4499734c916aa93ec413875e09b66c8d5f91918a767cf5e255a74b4a3c21a888"
+        },
+        "nonvacuity": "Theorem 3.6 gives a valid coloring and partition at five. Under a four-color assumption the fixed Lean proof counts at least 5,952 coverage pairs and proves capacity at most 5,868, ruling out that assumption.",
+        "preparer": "site-publication-c56c0bc1f94c5f7077155aa16cfd09af196e92aa",
+        "reviewer": "site-review-Rd72Ykh8QDCz8B9oHEPlL8zJgfhhi7oW2kMoZxH5gXI",
+        "source_sha256": "50b4d45bd917cbb36ca552e83238a3f6748f95588695ca94e9b9dffa3dcab319",
+        "target_digest": "5681fc0153e0bf8fab7b6b516b573e0f80cefaabfc2bfccb4bff6cba4658b86e"
+      },
       "source": {
         "authors": [
           "Boštjan Brešar",
@@ -36,7 +60,7 @@
         "revision": "c56c0bc1f94c5f7077155aa16cfd09af196e92aa",
         "sha256": "50b4d45bd917cbb36ca552e83238a3f6748f95588695ca94e9b9dffa3dcab319"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "5681fc0153e0bf8fab7b6b516b573e0f80cefaabfc2bfccb4bff6cba4658b86e"
     }
   }

@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Zero and negative indices are included, and the two directions away from zero are both unbounded.",
+      "clause": "two-way-path",
+      "conclusion": "The coloring and class assignment apply to every vertex of the two-way path, with the same distance in both predicates.",
+      "definitions": "Sending u_j to j identifies the two-way path with the integer line and its graph distance with absolute difference.",
+      "dependencies": "The vertex indexing comes from the proof of Theorem 3.6 on p. 13. Lean uses integer absolute value for the metric.",
+      "hypotheses": "The edges of the two-way path join consecutive integer indices, so its distance is the number of steps between those indices.",
+      "nonvacuity": "Consecutive integers give genuine pairs at distance one, and every integer can be tested for coverage.",
+      "quantifiers": "Both maps have domain all of ℤ. Each subsequent vertex quantifier also ranges over all integers.",
+      "scope_and_credit": "Theorem 3.6 specifies the two-way path. The §3.1 finite paths are a different graph family.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At t = 0 the palette condition is impossible already at x = 0. At t ≥ 1 a valid palette label may be unused.",
+      "clause": "positive-palette",
+      "conclusion": "A feasible coloring uses only the palette 1 through t. Reusing that coloring at any larger bound preserves feasibility.",
+      "definitions": "The two inequalities encode membership of f(x) in the initial segment of positive integers ending at t.",
+      "dependencies": "Definition 1.1 on p. 3 minimizes over colors in [t]. Lean natural number order expresses this bounded palette.",
+      "hypotheses": "Every vertex receives a natural color. Both the positive lower bound and inclusive upper bound must hold.",
+      "nonvacuity": "The palette alone admits assignments, for instance the constant color one at t = 1. Packing and coverage impose additional tests.",
+      "quantifiers": "For each tested natural bound t, a single coloring is chosen before the palette test is applied to each vertex x.",
+      "scope_and_credit": "The paper's packing specialization S = (1, 2, …) uses positive colors. TrureTuring retains exactly this bound.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The pair u = v requires no separation. Distinct vertices at distance exactly j with common color j violate the condition.",
+      "clause": "strict-packing",
+      "conclusion": "The strict inequality puts same-colored vertices at distance at least j + 1, as required by the packing specialization.",
+      "definitions": "The same color j is f(u), which is coerced to an integer for an order comparison with the integer absolute difference.",
+      "dependencies": "The S-packing definition on p. 3 becomes this condition when s_j = j. The Lean expression uses the same path metric.",
+      "hypotheses": "The antecedents require distinct vertices and equal colors. The global palette condition supplies positivity.",
+      "nonvacuity": "A constant coloring at a positive palette bound fails on adjacent vertices. Thus the separation predicate has mathematical force.",
+      "quantifiers": "The distance test is universal over integer pairs. It applies whenever the two indices differ and their colors agree.",
+      "scope_and_credit": "The strict packing constraint is from Brešar, Ferme and Hu's definition. The proof of minimality must preserve it for arbitrary colorings.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The distance may equal f(a), and a may equal x. Testing x = 0 ensures that every block is nonempty.",
+      "clause": "common-six-class-broadcast",
+      "conclusion": "Each block covers every integer by a member whose own color is its broadcast radius, with inclusive distance.",
+      "definitions": "The fibers of c give an exhaustive disjoint partition. Conversely, each vertex in a labelled partition defines one value of c.",
+      "dependencies": "The broadcast inequality is on p. 2, and pp. 2–3 define the restriction to a block and its coverage of the whole graph.",
+      "hypotheses": "All six blocks use the same positive coloring f. A witness is required to belong to the selected block via c(a) = i.",
+      "nonvacuity": "At x = 0 the six labels require six different witnesses because c is single-valued. A partition with an empty block necessarily fails.",
+      "quantifiers": "One f and one c are chosen globally. Only the witness a can depend on x and i, after universal quantification over both.",
+      "scope_and_credit": "The six classes are the problem's fixed parameter. The paper allows an arbitrary partition independent of the coloring's own color classes.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The period-six coloring and period-thirty partition cover every residue modulo thirty and hence all integers, including negative indices.",
+      "clause": "attainment-at-five",
+      "conclusion": "The conjunct establishes an actual realization within the upper bound five and supplies the attainment half of the exact-value statement.",
+      "definitions": "Feasible 5 means that the allowed palette consists of the positive integers up to five and admits a six-class broadcast partition.",
+      "dependencies": "Theorem 3.6 provides the five-color construction. The pinned TrureTuring proof verifies packing and transports residue coverage to all integers.",
+      "hypotheses": "The witness uses the same integer path, strict packing test and six-class coverage as for arbitrary t.",
+      "nonvacuity": "The published construction repeats [5, 1, 2, 4, 1, 3] and assigns one class to the color-one positions and five classes to the other residues.",
+      "quantifiers": "The first conjunct asserts existence of one coloring and one partition satisfying all the universal tests together at bound five.",
+      "scope_and_credit": "Brešar, Ferme and Hu proved the upper bound in Theorem 3.6. TrureTuring formalizes that construction as part of the exact result.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The zero case has no feasible palette. Each bound t ≤ 4 embeds into palette four by preserving both maps.",
+      "clause": "minimum-is-five",
+      "conclusion": "Every feasible bound is at least five. Combined with feasibility at five, this proves that the reader question's exact value is five.",
+      "definitions": "Together with the first conjunct, the universal lower bound expresses that five is the least palette bound in Definition 1.1.",
+      "dependencies": "The source definition gives the minimum. The pinned Lean result excludes four via a finite-window count on an arbitrary integer realization.",
+      "hypotheses": "The implication assumes Feasible t with exactly the same two maps and three tests as in the attainment conjunct.",
+      "nonvacuity": "Feasibility at five supplies a concrete satisfying case, so the universal lower bound is paired with actual attainment.",
+      "quantifiers": "The lower bound is universal in the natural palette bound t and hence covers every feasible coloring and partition below five.",
+      "scope_and_credit": "The paper bounds the value between four and five. The stronger lower bound, and hence the complete exact answer, are due to TrureTuring.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "4499734c916aa93ec413875e09b66c8d5f91918a767cf5e255a74b4a3c21a888",
+  "repository": "lean4human/L4H-20261209-094422-BB1C-BresarFermeHuInfinitePathSixPackingDomatic",
+  "reviewer_operation": "site-review-Rd72Ykh8QDCz8B9oHEPlL8zJgfhhi7oW2kMoZxH5gXI",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The abstract and pp. 2–3 define the packing and broadcast conditions, the palette convention and the least feasible bound. Theorem 3.6 specifies the two-way integer-indexed path on p. 13, and its proof gives the upper bound of five on p. 14. The following paragraph leaves the exact value at k = 6 open among four and five. The frozen manuscript preserves that question. In Lean, the fibers of a single map c give its six labelled parts and coverage of x = 0 makes every part nonempty. Conversely, the part of each vertex in a source partition defines c. Under the integer indexing, the range, same-color separation and per-part coverage preserve each corresponding source test. Positive color values exclude a zero palette. The exact-value proposition fixes the candidate five with both an attainment and a matching lower-bound obligation. TrureTuring supplies the full proof by checking the source construction and proving that any four-color realization would have too few broadcast incidences. The finite-path questions and the wider infinite-path ranges have distinct statements.",
+  "source_digest": "50b4d45bd917cbb36ca552e83238a3f6748f95588695ca94e9b9dffa3dcab319",
+  "target_id": "proposition"
+}
