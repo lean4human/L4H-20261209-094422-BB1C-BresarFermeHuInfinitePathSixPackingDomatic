@@ -9,5 +9,35 @@
   "harness_revision": "3c7feca4c5b3db77c2eb837228d8c3240ce17095",
   "repository": "lean4human/L4H-20261209-094422-BB1C-BresarFermeHuInfinitePathSixPackingDomatic",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Determine the exact value of the packing 6-domatic chromatic number $\\chi_{\\rho,6}(P_\\infty)$ of the two-way infinite path. Theorem 3.6 gives $4\\le\\chi_{\\rho,6}(P_\\infty)\\le5$. Which of the two values is attained?",
+          "title": "Packing 6-domatic chromatic number of the two-way infinite path",
+          "value": "The exact minimum gives the palette required to partition the two-way infinite path into six broadcast-dominating sets. A matching lower bound must account for every packing coloring and six-class partition, including aperiodic ones."
+        },
+        "zh": {
+          "statement": "确定双向无限路 $P_\\infty$ 的 6 类广播支配填充色数 $\\chi_{\\rho,6}(P_\\infty)$。定理 3.6 给出 $4\\le\\chi_{\\rho,6}(P_\\infty)\\le5$。其精确值是哪一个？",
+          "title": "双向无限路的 6 类广播支配填充色数",
+          "value": "精确最小值给出双向无限路划分成六个广播支配集所需的最少颜色数。要得到匹配的下界，必须涵盖所有填充着色和六类划分，包括非周期情形。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Boštjan Brešar",
+          "Jasmina Ferme",
+          "Wenjie Hu"
+        ],
+        "locator": "§3.2, PDF p. 14, the paragraph immediately after the proof of Theorem 3.6, beginning “Note that the above proposition determines the exact values”. 第 3.2 节，PDF 第 14 页，定理 3.6 的证明结束后紧接的一段，其中作者请读者在 4 和 5 之间确定六类情形的精确值。",
+        "path": "README.md",
+        "prior_credit": "Brešar, Ferme and Hu establish the two candidate values and give the five-color construction in Theorem 3.6. TrureTuring verifies that construction on every integer and proves that no packing coloring with colors in [1, 4] admits such a partition. The full result is D5.S3.Combinatorics.PackingDomatic.PackingDomaticInfiniteSix.result at commit 837f9c718ae0607cf45876459311ba4677717d22.",
+        "revision": "c56c0bc1f94c5f7077155aa16cfd09af196e92aa",
+        "sha256": "50b4d45bd917cbb36ca552e83238a3f6748f95588695ca94e9b9dffa3dcab319"
+      },
+      "state": "preparing",
+      "target_digest": "5681fc0153e0bf8fab7b6b516b573e0f80cefaabfc2bfccb4bff6cba4658b86e"
+    }
+  }
 }
